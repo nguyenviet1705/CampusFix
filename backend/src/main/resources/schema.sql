@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS tickets (
+    id INTEGER PRIMARY KEY,
+    room_code TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN (
+        'PENDING', 'ACCEPTED', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'
+    ))
+);
